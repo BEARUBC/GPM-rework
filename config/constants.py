@@ -1,5 +1,4 @@
 """Configuration constants for GPM application"""
-import os
 import yaml
 from pathlib import Path
 
@@ -22,23 +21,34 @@ CONFIG = load_config()
 # Hardware Configuration
 HARDWARE_CONFIG = {
     'emg_buffer_size': CONFIG.get('hardware', {}).get('emg', {}).get('buffer_size', 256),
-    'emg_cs_pin': CONFIG.get('hardware', {}).get('emg', {}).get('pins', {}).get('cs'),
+    'emg_cs': CONFIG.get('hardware', {}).get('emg', {}).get('pins', {}).get('cs'),
+    'emg_cs_pin': CONFIG.get('definitions', {}).get('spi', {}).get(CONFIG.get('hardware', {}).get('emg', {}).get('spi'), {}).get('cs_pins', {}).get(CONFIG.get('hardware', {}).get('emg', {}).get('pins', {}).get('cs')),
     'emg_clock_speed': CONFIG.get('hardware', {}).get('emg', {}).get('clock_speed', 1350000),
     'emg_inner_threshold': CONFIG.get('hardware', {}).get('emg', {}).get('inner_threshold', 450.0),
     'emg_outer_threshold': CONFIG.get('hardware', {}).get('emg', {}).get('outer_threshold', 450.0),
     'emg_sample_rate': CONFIG.get('hardware', {}).get('emg', {}).get('sample_rate', 1000),
-    'emg_spi': CONFIG.get('definitions', {}).get('spi', {}).get(CONFIG.get('hardware', {}).get('emg', {}).get('spi'), {}).get('bus'),
+    'emg_spi_bus': CONFIG.get('definitions', {}).get('spi', {}).get(CONFIG.get('hardware', {}).get('emg', {}).get('spi'), {}).get('bus'),
+    'emg_spi': CONFIG.get('hardware', {}).get('emg', {}).get('spi'),
     
-    'fsr_cs_pin': CONFIG.get('hardware', {}).get('fsr', {}).get('pins', {}).get('cs'),
+    'fsr_cs': CONFIG.get('hardware', {}).get('fsr', {}).get('pins', {}).get('cs'),
+    'fsr_cs_pin': CONFIG.get('definitions', {}).get('spi', {}).get(CONFIG.get('hardware', {}).get('fsr', {}).get('spi'), {}).get('cs_pins', {}).get(CONFIG.get('hardware', {}).get('fsr', {}).get('pins', {}).get('cs')),
     'fsr_at_rest_threshold': CONFIG.get('hardware', {}).get('fsr', {}).get('at_rest_threshold', 900),
     'fsr_pressure_threshold': CONFIG.get('hardware', {}).get('fsr', {}).get('pressure_threshold', 500),
     'fsr_clock_speed': CONFIG.get('hardware', {}).get('fsr', {}).get('clock_speed', 1350000),
-    'fsr_spi': CONFIG.get('definitions', {}).get('spi', {}).get(CONFIG.get('hardware', {}).get('fsr', {}).get('spi'), {}).get('bus'),
+    'fsr_spi_bus': CONFIG.get('definitions', {}).get('spi', {}).get(CONFIG.get('hardware', {}).get('fsr', {}).get('spi'), {}).get('bus'),
+    'fsr_spi': CONFIG.get('hardware', {}).get('fsr', {}).get('spi'),
     
     'maestro_baudrate': CONFIG.get('hardware', {}).get('maestro', {}).get('baudrate', 115200),
     'maestro_num_channels': CONFIG.get('hardware', {}).get('maestro', {}).get('num_channels', 6),
+    'maestro_uart': CONFIG.get('hardware', {}).get('maestro', {}).get('uart'),
     
     'bms_update_interval': CONFIG.get('hardware', {}).get('bms', {}).get('update_interval', 1.0),
+
+    'spi_buses': CONFIG.get('hardware', {}).get('spi', []),
+
+    'uart_buses': CONFIG.get('hardware', {}).get('uart', []),
+
+    'definitions': CONFIG.get('definitions', {}),
 }
 
 # Grip Positions
