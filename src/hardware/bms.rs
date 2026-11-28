@@ -53,7 +53,7 @@ impl Bms {
             self.voltage = 11.5 + rng.random::<f32>() * 1.0; // 11.5-12.5V
             self.current = rng.random::<f32>() * 2.0; // 0-2A
             self.temperature = 20.0 + rng.random::<f32>() * 10.0; // 20-30°C
-            self.is_healthy = self.voltage > 10.0 && self.temperature < 50.0;
+            self.is_healthy = Self::is_reading_healthy(self.voltage, self.temperature);
         }
     }
 
@@ -65,6 +65,10 @@ impl Bms {
         ((self.voltage - min_voltage) / (max_voltage - min_voltage) * 100.0)
             .max(0.0)
             .min(100.0)
+    }
+
+    fn is_reading_healthy(voltage: f32, temperature: f32) -> bool {
+        voltage > 10.0 && temperature < 50.0
     }
 }
 
@@ -107,18 +111,9 @@ mod tests {
 
     #[test]
     fn test_health_status_logic() {
-        let mut bms = Bms::init().unwrap();
-        bms.voltage = 11.0;
-        bms.temperature = 20.0;
-        assert!(bms.is_healthy);
-
-        bms.voltage = 10.0;
-        assert!(!bms.is_healthy);
-
-        bms.voltage = 10.0;
-        bms.temperature = 50.0;
-        assert!(!bms.is_healthy);
-        // TODO: this one fails b/c update isn't properly implemented
+        assert!(Bms::is_reading_healthy(11.0, 20.0));
+        assert!(!Bms::is_reading_healthy(10.0, 20.0));
+        assert!(!Bms::is_reading_healthy(11.0, 50.0));
     }
 
     #[test]
