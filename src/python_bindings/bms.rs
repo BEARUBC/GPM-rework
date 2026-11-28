@@ -74,3 +74,6 @@ impl Bms {
         Ok(())
     }
 }
+
+#[cfg(test)]
+include!("../../test/python_binding/bms_test.rs");

@@ -92,3 +92,6 @@ impl Emg {
         })
     }
 }
+
+#[cfg(test)]
+include!("../../test/python_binding/emg_test.rs");
