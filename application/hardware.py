@@ -10,20 +10,20 @@ class HardwareInterface:
         self.config = HARDWARE_CONFIG if config is None else config
         emg_cs_pin = self.config.get('emg_cs_pin')
         fsr_cs_pin = self.config.get('fsr_cs_pin')
-        emg_spi = self.config.get('emg_spi')
-        fsr_spi = self.config.get('fsr_spi')
+        emg_spi_bus = self.config.get('emg_spi_bus')
+        fsr_spi_bus = self.config.get('fsr_spi_bus')
         if emg_cs_pin is None:
             raise ValueError('Missing required hardware.emg.cs_pin configuration')
         if fsr_cs_pin is None:
             raise ValueError('Missing required hardware.fsr.cs_pin configuration')
-        if emg_spi is None:
+        if emg_spi_bus is None:
             raise ValueError('Missing required hardware.emg.spi configuration')
-        if fsr_spi is None:
+        if fsr_spi_bus is None:
             raise ValueError('Missing required hardware.fsr.spi configuration')
         self.maestro = Maestro()
-        self.emg = Emg(cs_pin=emg_cs_pin, spi_bus=emg_spi)
+        self.emg = Emg(cs_pin=emg_cs_pin, spi_bus=emg_spi_bus)
         self.bms = Bms()
-        self.fsr = Fsr(cs_pin=fsr_cs_pin, spi_bus=fsr_spi)
+        self.fsr = Fsr(cs_pin=fsr_cs_pin, spi_bus=fsr_spi_bus)
        
     def initialize(self):
         """Initialize all hardware with config"""

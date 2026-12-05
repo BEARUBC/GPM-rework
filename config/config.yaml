@@ -1,16 +1,25 @@
-# GPM Configuration
+# GPM Configuration: pin assignments here are wired to the Rust hardware control layer for simple configuration/setup.
+
+# TODO: Add board definitions (Pi Zero) with hardware specs such as peripherals, baudrate limits, and protocol support
 
 definitions:
   spi:
     spi0:
       bus: 0
+      # GPIO enumeration
       pins:
         mosi: 10
         miso: 9
         clock: 11
-      cs_pins: # GPIO enumeration for chip-select
+      cs_pins:
         cs0: 8
         cs1: 7
+  uart:
+    uart0:
+      # GPIO enumeration
+      pins:
+        tx: 14
+        rx: 15
 
 # Define more protocols as needed
     
@@ -20,10 +29,14 @@ hardware:
   spi:
     - spi0
 
+  uart:
+    - uart0
+
   # EMG Sensor Configuration
   emg:
+    # GPIO enumeration
     pins:
-      cs: 8
+      cs: cs0
     spi: spi0
     buffer_size: 256
     clock_speed: 1350000
@@ -33,22 +46,26 @@ hardware:
     
   # FSR Sensor Configuration
   fsr:
+    # GPIO enumeration
     pins: 
-      cs: 7
+      cs: cs1
     spi: spi0
     at_rest_threshold: 900
     pressure_threshold: 500
     clock_speed: 1350000
+    num_adcs: 1
     num_channels: 8
     
   # Maestro Servo Controller
   maestro:
+    uart: uart0 # Defined in RPPAL which opens serial0
     baudrate: 115200
     num_channels: 6
     
   # BMS Configuration
   bms:
     update_interval: 1.0  # seconds
+    # TODO: add in assignments once pinout chosen
     
 # Grip Positions (PWM values for each servo)
 grip_positions:
